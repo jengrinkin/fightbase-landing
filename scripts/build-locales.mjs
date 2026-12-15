@@ -49,6 +49,8 @@ const pages = LOCALES.map((loc) => {
       canonical: loc.url,
       lang: loc.code,
       ogLocale: loc.ogLocale,
+      terms: loc.code === 'en' ? '/terms' : `/terms/${loc.code}`,
+      privacy: loc.code === 'en' ? '/privacy-policy' : `/privacy-policy/${loc.code}`,
       activeEt: loc.code === 'et' ? 'active' : '',
       activeRu: loc.code === 'ru' ? 'active' : '',
       activeEn: loc.code === 'en' ? 'active' : '',

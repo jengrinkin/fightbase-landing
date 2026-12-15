@@ -1,8 +1,17 @@
 # FightBase landing — progress
 
-_Last updated: 2026-11-18_
+_Last updated: 2026-12-15_
 
 ## Done
+- 2026-12-15 — Branch `legal-pages` (preview only, NOT merged; merge only on Jen's "merge it"): new Terms and Privacy
+  pages in ET, RU and EN, written for the club tool the app is today (the old text described the marketplace:
+  camps, academies, Verified Badge, Invoicing tool, Stripe subscriptions). Sources are `legal/{terms,privacy}.{en,et,ru}.md`
+  (copied from the app repo's `docs/plans/legal-*-draft.md`, decisions in `docs/plans/legal-pages.md`); `node scripts/build-legal.mjs`
+  builds them into `terms/`, `terms/et/`, `terms/ru/`, `privacy-policy/`, `privacy-policy/et/`, `privacy-policy/ru/`
+  (English keeps the old URLs). The "Last updated" date is `UPDATED` in that script: set it to the merge day. The home
+  pages' footer links now go to the page in the visitor's language and the "(in English)" note is gone
+  (`_build.terms` / `_build.privacy` in `scripts/build-locales.mjs`). ET/RU legal texts NOT yet read by a native speaker.
+  After merging: the app (signup.tsx, account-settings.tsx) still opens the English URLs; change it to open the user's language.
 - 2026-11-17 — Branch `app-look` (preview only, NOT merged): the phone demo screens are rebuilt from the REAL app
   (repo `fightbaseapp`: CoachToday, class-roster, CoachClassesTab, tab bar, theme in app/global.css), because
   the old mock-up looked like a different app. Drawn at a real 390px phone width with the app's own colours
